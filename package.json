@@ -1,12 +1,16 @@
 {
   "name": "app",
   "private": true,
+  "engines": {
+    "node": "20.x",
+    "yarn": "1.22.x"
+  },
   "devDependencies": {
     "esbuild": "^0.25.12"
   },
   "scripts": {
     "build": "esbuild app/javascript/*.* --bundle --sourcemap --outdir=app/assets/builds --loader:.js=jsx --loader:.png=file --public-path=/assets",
-    "build:css": "npx @tailwindcss/cli -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify"
+    "build:css": "tailwindcss -i ./app/assets/stylesheets/application.tailwind.css -o ./app/assets/builds/application.css --minify"
   },
   "dependencies": {
     "@hotwired/turbo-rails": "^8.0.20",

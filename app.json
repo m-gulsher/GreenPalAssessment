@@ -1,0 +1,43 @@
+{
+  "name": "GreenPal Assessment",
+  "description": "GreenPal Assessment App",
+  "repository": "https://github.com/m-gulsher/GreenPalAssessment",
+  "buildpacks": [
+    {
+      "url": "heroku/ruby"
+    },
+    {
+      "url": "heroku/nodejs"
+    }
+  ],
+  "formation": {
+    "web": {
+      "quantity": 1,
+      "size": "basic"
+    },
+    "release": {
+      "quantity": 1,
+      "size": "basic"
+    }
+  },
+  "env": {
+    "RAILS_ENV": {
+      "required": true,
+      "value": "production"
+    },
+    "RAILS_SERVE_STATIC_FILES": {
+      "required": true,
+      "value": "true"
+    },
+    "RAILS_MASTER_KEY": {
+      "description": "Secret key for decrypting Rails credentials. Run: bin/rails credentials:show",
+      "required": true
+    }
+  },
+  "addons": [
+    "heroku-postgresql:essential-0"
+  ],
+  "scripts": {
+    "postdeploy": "bundle exec rails db:migrate"
+  }
+}
